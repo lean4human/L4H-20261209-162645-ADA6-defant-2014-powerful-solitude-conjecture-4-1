@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162645-ADA6-defant-2014-powerful-solitude-conjecture-4-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $d\\in K$, every positive rational prime $p$, and all positive integers $k$ and $n$, is $p^k$ $n$-powerfully solitary in $R_d$? Equivalently, the conjecture asserts the following implication for every nonzero $z\\in R_d$.\n\n$$\nI_n(z)=I_n(p^k)\\ \\Longrightarrow\\ |z|=|p^k|\n$$",
+          "title": "Defant’s Conjecture 4.1 on powerful solitude of rational prime powers",
+          "value": "Theorem 2.2(e) gives powerful solitude for powers of prime elements of $R_d$. A rational prime can split in $R_d$ into two nonassociated prime elements. Corollary 3.2 covers the rational prime power case when $n$ is odd and $k$ is even or $k=1$."
+        },
+        "zh": {
+          "statement": "对每个 $d\\in K$、每个正的有理素数 $p$ 以及所有正整数 $k,n$，$p^k$ 在 $R_d$ 中是否都是 $n$-幂孤立的？等价地，该猜想断言每个非零 $z\\in R_d$ 都满足下列蕴含关系。\n\n$$\nI_n(z)=I_n(p^k)\\ \\Longrightarrow\\ |z|=|p^k|\n$$",
+          "title": "Defant 关于有理素数幂的幂孤立性猜想 4.1",
+          "value": "定理 2.2(e) 给出 $R_d$ 中素元幂的幂孤立性。有理素数在 $R_d$ 中可能分裂为两个不相伴的素元。推论 3.2 涵盖 $n$ 为奇数且 $k$ 为偶数或 $k=1$ 的有理素数幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Defant"
+        ],
+        "locator": "§4, Conjecture 4.1, p. 23 of arXiv v1 (PDF page 23).",
+        "path": "README.md",
+        "prior_credit": "Colin Defant poses Conjecture 4.1 in arXiv:1506.05416v1. TrureTuring’s fixed Lean declaration DefantC41Settlement.result refutes the full conjecture, using d = −11, p = 3, k = 1 and n = 2.",
+        "revision": "ffda1243aa31d3d00e6183cd6533352185092c03",
+        "sha256": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a"
+      },
+      "state": "preparing",
+      "target_digest": "697b8361e582d66c42024f082b1ffe244b6b466f873de0bb4277d2289fd61108"
+    }
+  }
 }
