@@ -24,6 +24,30 @@
           "value": "定理 2.2(e) 给出 $R_d$ 中素元幂的幂孤立性。有理素数在 $R_d$ 中可能分裂为两个不相伴的素元。推论 3.2 涵盖 $n$ 为奇数且 $k$ 为偶数或 $k=1$ 的有理素数幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The radicand test retains all nine entries. The positive real ray is included in each sector, and the upper bounding ray is excluded. The zero comparison and zero exponents are excluded. The first power and exponent n = 1 are included, as are units and elements of equal modulus among the comparisons.",
+        "correspondence": {
+          "conclusion": "The source solitude assertion means that a comparison element with the same index has the same absolute value. Lean expresses this by denying the conjunction of equal indices and unequal absolute values for each nonzero comparison element.",
+          "correspondence": "Under the integral-basis embedding, the Mathlib quadratic norm equals the product with the conjugate, and the coordinate inequalities select the exact half-open argument sectors. The finitely supported divisor sum and subsequent normalization agree with the two source definitions.",
+          "definitions": "Use the quadratic integral bases in §1 (pp. 2–3) and the norm and modulus of §1 (p. 3). Use the half-open associate sectors in §2 (p. 4), Definition 2.1 and Remark 2.1 for the divisor sum (p. 5), and Definition 2.2 for the index, friendship and solitude (p. 7).",
+          "hypotheses": "The radicand ranges over K, p is a prime in the positive integers, k and n are positive, and the comparison element is any nonzero element of the same quadratic integer ring. The target carries these conditions by Finset membership, Nat.Prime, two positivity premises and Nonzero.",
+          "reviewer": "site-review-lEXMFiGK13yEmwHBeFf1mOFjvT6T7xSysTyPLBW_0kk",
+          "scope": "The target is the positive assertion of the numbered Conjecture 4.1. The following question about products of powers of a ring prime and its conjugate, and the three preceding questions about examples, classification and the exponents of solitude, have their own source coordinates.",
+          "source_statement": "Colin Defant, arXiv:1506.05416v1, §4, Conjecture 4.1 on printed and PDF p. 23, asks whether for d in K and positive integer prime p and positive k, the element p to the kth power is n-powerfully solitary in the quadratic integer ring for every positive integer n."
+        },
+        "dependencies": "The target uses Mathlib QuadraticAlgebra and its norm, Real.sqrt, finitely supported sums, and Nat.Prime. The source correspondence uses the integral bases and units in §1 and the index definitions in §2. The fixed TrureTuring module supplies the separate disproof.",
+        "domains": "For each d in the explicit nine-element set K, R d represents the full integer ring over the displayed integral basis. The hypotheses quantify over positive rational primes and positive natural exponents, with comparisons in the nonzero subtype of this same ring.",
+        "evidence": {
+          "audit_sha256": "b51939268b3438a1b63d87bf6c28d39728e548b7c53a200acf52c626455ac5b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0562c67474c8b095df599038f87fbdc547951f19616c4acbd635b37e2157ecb"
+        },
+        "nonvacuity": "There are admissible inputs, for example d = −11, p = 3, k = 1, n = 2 and the comparison element 1. The prime-power cast is nonzero. Each sum includes the unit representative 1, and a nonzero comparison element has strictly positive absolute value.",
+        "preparer": "site-publication-ffda1243aa31d3d00e6183cd6533352185092c03",
+        "reviewer": "site-review-lEXMFiGK13yEmwHBeFf1mOFjvT6T7xSysTyPLBW_0kk",
+        "source_sha256": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a",
+        "target_digest": "697b8361e582d66c42024f082b1ffe244b6b466f873de0bb4277d2289fd61108"
+      },
       "source": {
         "authors": [
           "Colin Defant"
@@ -34,7 +58,7 @@
         "revision": "ffda1243aa31d3d00e6183cd6533352185092c03",
         "sha256": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "697b8361e582d66c42024f082b1ffe244b6b466f873de0bb4277d2289fd61108"
     }
   }
