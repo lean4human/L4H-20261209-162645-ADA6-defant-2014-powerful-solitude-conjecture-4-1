@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The list contains −1, −2 and −3 and includes all seven radicands congruent to 1 modulo 4. The two remaining radicands use the square-root basis.",
+      "clause": "quadratic-rings",
+      "conclusion": "The coordinate map from the Lean quadratic algebra to the source ring is bijective by the integral basis and respects multiplication by the generator relation.",
+      "definitions": "The integral basis is 1 and the generator (1 + sqrt(d))/2 for d congruent to 1 mod 4, and 1 and sqrt(d) otherwise. The corresponding generator-square relations give the Lean parameters.",
+      "dependencies": "Defant §1 supplies the ring domains. Mathlib QuadraticAlgebra supplies the coordinate ring given the two integer parameters.",
+      "hypotheses": "The target restricts the ring parameter by d ∈ K. Each of these entries is negative and squarefree, and the source identifies the resulting integer rings as UFDs.",
+      "nonvacuity": "Each admissible ring has the integral coordinates of 1 available as a nonzero comparison element.",
+      "quantifiers": "The source ranges over exactly the nine integer radicands enumerated by the target Finset K.",
+      "scope_and_credit": "The ring restriction comes from Defant §1 and the opening of Conjecture 4.1. The target includes all nine of these rings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero value has modulus zero. The normalized index takes only nonzero inputs, so its denominator is strictly positive for positive n.",
+      "clause": "absolute-value",
+      "conclusion": "The comparison of absolute values in the target is the comparison of the moduli defined in the paper.",
+      "definitions": "QuadraticAlgebra.norm gives z times its conjugate in the integral basis. The target casts this integer to the reals and takes its nonnegative square root.",
+      "dependencies": "This clause uses the source conjugation and norm, Mathlib QuadraticAlgebra.norm, the integer-to-real cast, and Real.sqrt.",
+      "hypotheses": "The embeddings select the positive imaginary square root for d < 0. The norm is nonnegative throughout each ring and positive on each nonzero element.",
+      "nonvacuity": "The integer unit 1 has norm and modulus 1 in every listed ring, and every nonzero input has a positive norm.",
+      "quantifiers": "The absolute value is defined on every element of each specified ring, including the prime power and every comparison element.",
+      "scope_and_credit": "Defant fixes the modulus in §1. The Lean definition is used in both divisor weights and the comparison relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive real ray is included, the upper ray of each sector is excluded and zero fails both coordinate tests.",
+      "clause": "associate-sectors",
+      "conclusion": "Membership in A selects precisely the paper’s chosen divisors. The units rotate these sectors to cover all argument classes with one representative each.",
+      "definitions": "For d = −1 the basis generator is i, and for d = −3 it has argument π/3. The condition a > 0 and b ≥ 0 gives those half-open sectors. In the other rings the generator has positive imaginary part, so b > 0 or b = 0 and a > 0 gives [0, π).",
+      "dependencies": "The equality of the geometric and integral-coordinate descriptions follows from the basis and the half-open angular intervals in Defant §2.",
+      "hypotheses": "The condition uses the integral-basis embedding for the nine radicands and the source’s list of units in Fact 1.3.",
+      "nonvacuity": "The ring element 1 belongs to A(d) for every d in K. Moreover each nonzero element has exactly one associate in the indicated sector.",
+      "quantifiers": "For every d in K, sector membership is tested on each ring element in the integral coordinates used by R d.",
+      "scope_and_credit": "The sectors are the ones Defant uses to count divisor associate classes, with the special unit groups for d = −1 and d = −3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input is excluded and no zero divisor contributes. Nonassociate conjugates can contribute distinct terms, including when their moduli coincide.",
+      "clause": "divisor-sum",
+      "conclusion": "The sum counts the unique sector representative in each associate class of divisors and evaluates it with the same real modulus power as the paper.",
+      "definitions": "The finsum includes the weight |x| to the power n exactly for x dividing z in R d and lying in A(d), with weight zero elsewhere.",
+      "dependencies": "The clause uses ring divisibility, the source sectors and modulus, and Mathlib finsum and integer powers.",
+      "hypotheses": "For any nonzero z and any divisor x, multiplicativity and positive integral norms give N(x) ≤ N(z). The quadratic norm bounds the two integral coordinates, giving finite support.",
+      "nonvacuity": "The unit 1 divides every nonzero z and belongs to A(d), so the sum has a term of weight one for each permissible input.",
+      "quantifiers": "The input runs through nonzero elements of the selected ring. The definition allows integer n and sums over all divisors of the input in the sector.",
+      "scope_and_credit": "Defant Definition 2.1 and Remark 2.1 supply the sum rule. The target uses its restriction to positive n within the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the formula yields Defant’s ordinary solitude convention. Zero is excluded from the domain, and no zero denominator arises.",
+      "clause": "normalized-index",
+      "conclusion": "The Lean index and the paper’s index give the same real value. Taking index equality in the reals expresses the source comparison.",
+      "definitions": "The target divides delta at the integer cast of n by the natural power of the real modulus of z, as in the displayed ratio.",
+      "dependencies": "This ratio depends on the divisor sum, real division, the integer cast of n in the numerator and the real natural power in the denominator.",
+      "hypotheses": "Positive n is enforced by the conjecture, and the subtype provides z ≠ 0. The modulus is positive for such z in every listed ring.",
+      "nonvacuity": "For any positive n the unit 1 yields a divisor sum and modulus power both equal to one, so the index is defined on a nonempty domain.",
+      "quantifiers": "Defant defines the normalized index at every positive integer n and for every nonzero element z of the chosen ring.",
+      "scope_and_credit": "The normalized index is taken from Defant Definition 2.2 and used at every positive exponent in the numbered conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest positive k and n are included. Zero exponents are outside the conjecture, and p = 0 and p = 1 fail Nat.Prime.",
+      "clause": "prime-power-and-positive-quantifiers",
+      "conclusion": "The assertion is about the integer prime power in the quadratic ring at every positive n, with all splitting behaviours allowed by the source.",
+      "definitions": "An integer prime in Defant’s terminology is positive and prime in Z. Nat.Prime implements that notion, and primePower casts p raised to k from ℕ into R d.",
+      "dependencies": "This clause uses the natural prime predicate, the natural power operation, and the canonical integer-coordinate cast supplied by the quadratic algebra.",
+      "hypotheses": "The radicand is assumed in K and p is assumed prime. Both exponent inequalities are premises. The proof inside primePower uses p ≠ 0 to justify a nonzero cast.",
+      "nonvacuity": "Admissible examples include d = −11, p = 3, k = 1 and n = 2. Those values satisfy each displayed premise.",
+      "quantifiers": "The quantifier order covers all d in K, all natural primes p and all natural k and n satisfying 0 < k and 0 < n.",
+      "scope_and_credit": "This is the quantified scope of Colin Defant’s Conjecture 4.1, including rational primes that split in the selected quadratic integer ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The element p to the kth power itself and any equal-modulus associate or other equal-modulus element can occur among the comparisons. The claimed conclusion is modulus equality.",
+      "clause": "solitude-conclusion",
+      "conclusion": "Denying the friendly pair is equivalent to equal indices implying equal moduli. Reversing the order of operands relative to the display preserves equality and inequality.",
+      "definitions": "PowerfullyFriendly means equality of the two n-indices and inequality of the absolute values, as in Definition 2.2. The target denies this predicate.",
+      "dependencies": "The conclusion uses the normalized index, modulus and equality over the reals. The conversion to implication uses equality symmetry and classical double negation.",
+      "hypotheses": "The compared elements are the nonzero cast of p to the kth power and any nonzero z in the same ring, with a shared positive n.",
+      "nonvacuity": "The comparison domain always contains 1 and the prime power. Equal-index comparisons with the prime power itself satisfy the antecedent.",
+      "quantifiers": "The conclusion of wishpool_target_prop is universally quantified over z in Nonzero d for each tuple of permitted radicand, prime and exponents.",
+      "scope_and_credit": "Defant defines solitude in §2 and asserts it in the numbered Conjecture 4.1. The pinned TrureTuring result is the negation of that entire assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0562c67474c8b095df599038f87fbdc547951f19616c4acbd635b37e2157ecb",
+  "repository": "lean4human/L4H-20261209-162645-ADA6-defant-2014-powerful-solitude-conjecture-4-1",
+  "reviewer_operation": "site-review-lEXMFiGK13yEmwHBeFf1mOFjvT6T7xSysTyPLBW_0kk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 4.1 on p. 23 of the fixed arXiv v1 quantifies over d in the nine-element set from §1, a positive integer prime p, a positive power k and every positive exponent n. Section 1 fixes the integral ring, its norm and its modulus. Section 2 fixes the associate sectors and gives the divisor sum and normalized index in Definitions 2.1 and 2.2. Definition 2.2 makes solitude the absence of an equal-index comparison of unequal absolute value. All of these requirements are accounted for by the anchored clauses. The subsequent query about powers of a ring prime and its conjugate is a separate source question.",
+  "source_digest": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a",
+  "target_id": "proposition"
+}

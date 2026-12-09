@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K=\\{-163,-67,-43,-19,-11,-7,-3,-2,-1\\}$ and $R_d=\\mathcal O_{\\mathbb Q(\\sqrt d)}$.",
+      "id": "quadratic-rings",
+      "lean_fragment": "def DefantPowerfulSolitude.K : Finset ℤ := {-163, -67, -43, -19, -11, -7, -3, -2, -1}\n\n/-- In the basis with generator ω, the two parameters encode ω² = a + bω. -/\nabbrev DefantPowerfulSolitude.R (d : ℤ) :=\n  QuadraticAlgebra ℤ (if d % 4 = 1 then (d - 1) / 4 else d) (if d % 4 = 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Embed $R_d$ in $\\mathbb C$ by $\\sqrt d=i\\sqrt{|d|}$ and use the absolute value $|z|=\\sqrt{z\\bar z}$.",
+      "id": "absolute-value",
+      "lean_fragment": "noncomputable def DefantPowerfulSolitude.absoluteValue {d : ℤ}\n    (z : DefantPowerfulSolitude.R d) : ℝ :=\n  Real.sqrt ((QuadraticAlgebra.norm z : ℤ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(d)$ consist of the nonzero elements of $R_d$ whose arguments are in $[0,\\pi/2)$ for $d=-1$, $[0,\\pi/3)$ for $d=-3$, and $[0,\\pi)$ otherwise. This chooses one representative of each associate class.",
+      "id": "associate-sectors",
+      "lean_fragment": "def DefantPowerfulSolitude.A (d : ℤ) : Set (DefantPowerfulSolitude.R d) :=\n  {z | if d = -1 ∨ d = -3 then 0 < z.re ∧ 0 ≤ z.im\n       else 0 < z.im ∨ (z.im = 0 ∧ 0 < z.re)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta_n(z)=\\sum_{\\substack{x\\mid z\\\\x\\in A(d)}} |x|^n",
+      "id": "divisor-sum",
+      "lean_fragment": "noncomputable def DefantPowerfulSolitude.delta {d : ℤ} (n : ℤ)\n    (z : DefantPowerfulSolitude.Nonzero d) : ℝ := by\n  classical\n  exact ∑ᶠ x : DefantPowerfulSolitude.R d,\n    if x ∣ z.val ∧ x ∈ DefantPowerfulSolitude.A d then\n      DefantPowerfulSolitude.absoluteValue x ^ n\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_n(z)=\\frac{\\delta_n(z)}{|z|^n}",
+      "id": "normalized-index",
+      "lean_fragment": "noncomputable def DefantPowerfulSolitude.I {d : ℤ} (n : ℕ)\n    (z : DefantPowerfulSolitude.Nonzero d) : ℝ :=\n  DefantPowerfulSolitude.delta (n : ℤ) z / DefantPowerfulSolitude.absoluteValue z.val ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d\\in K$, every positive rational prime $p$, and all positive integers $k$ and $n$, is $p^k$ $n$-powerfully solitary in $R_d$?",
+      "id": "prime-power-and-positive-quantifiers",
+      "lean_fragment": "def DefantPowerfulSolitude.primePower (d : ℤ) (p k : ℕ) (hp : p.Prime) :\n    DefantPowerfulSolitude.Nonzero d :=\n  ⟨((p ^ k : ℕ) : DefantPowerfulSolitude.R d), by\n    intro h\n    have hcoord := congrArg QuadraticAlgebra.re h\n    rw [QuadraticAlgebra.re_natCast, QuadraticAlgebra.re_zero] at hcoord\n    exact (pow_ne_zero k hp.ne_zero) (Int.natCast_eq_zero.mp hcoord)⟩\n\n/-- Defant, Conjecture 4.1, arXiv:1506.05416v1, p. 23. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℤ), d ∈ DefantPowerfulSolitude.K →\n    ∀ (p : ℕ) (hp : p.Prime) (k : ℕ), 0 < k →\n      ∀ (n : ℕ), 0 < n →\n        ∀ (z : DefantPowerfulSolitude.Nonzero d),\n          ¬ DefantPowerfulSolitude.PowerfullyFriendly n\n            (DefantPowerfulSolitude.primePower d p k hp) z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the conjecture asserts the following implication for every nonzero $z\\in R_d$.\n\n$$\nI_n(z)=I_n(p^k)\\ \\Longrightarrow\\ |z|=|p^k|\n$$",
+      "id": "solitude-conclusion",
+      "lean_fragment": "def DefantPowerfulSolitude.PowerfullyFriendly {d : ℤ} (n : ℕ)\n    (z w : DefantPowerfulSolitude.Nonzero d) : Prop :=\n  DefantPowerfulSolitude.I n z = DefantPowerfulSolitude.I n w ∧\n    DefantPowerfulSolitude.absoluteValue z.val ≠ DefantPowerfulSolitude.absoluteValue w.val\n\ndef DefantPowerfulSolitude.primePower (d : ℤ) (p k : ℕ) (hp : p.Prime) :\n    DefantPowerfulSolitude.Nonzero d :=\n  ⟨((p ^ k : ℕ) : DefantPowerfulSolitude.R d), by\n    intro h\n    have hcoord := congrArg QuadraticAlgebra.re h\n    rw [QuadraticAlgebra.re_natCast, QuadraticAlgebra.re_zero] at hcoord\n    exact (pow_ne_zero k hp.ne_zero) (Int.natCast_eq_zero.mp hcoord)⟩\n\n/-- Defant, Conjecture 4.1, arXiv:1506.05416v1, p. 23. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℤ), d ∈ DefantPowerfulSolitude.K →\n    ∀ (p : ℕ) (hp : p.Prime) (k : ℕ), 0 < k →\n      ∀ (n : ℕ), 0 < n →\n        ∀ (z : DefantPowerfulSolitude.Nonzero d),\n          ¬ DefantPowerfulSolitude.PowerfullyFriendly n\n            (DefantPowerfulSolitude.primePower d p k hp) z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ffda1243aa31d3d00e6183cd6533352185092c03",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the nine rings by their integral bases, chooses one sector representative per associate class of divisors, and defines the normalized divisor sum. It formalizes the numbered conjecture across all positive k and n and every nonzero comparison element in the same ring.",
+      "credit": "Colin Defant posed the conjecture in §4, p. 23 of arXiv:1506.05416v1, dated 17 June 2015. The fixed TrureTuring declaration DefantC41Settlement.result refutes this proposition with the rational prime 3 in the ring of radicand −11 at n = 2.",
+      "motivation": "Defant extends the abundancy index to the nine imaginary quadratic integer UFDs. Theorem 2.2(e) treats powers of ring prime elements. Conjecture 4.1 asks about every positive rational prime power, including primes that split into nonassociate conjugate factors. Corollary 3.2 establishes solitude at odd n when k is even or k equals one.",
+      "statement": "For every $d\\in K$, every positive rational prime $p$, and all positive integers $k$ and $n$, is $p^k$ $n$-powerfully solitary in $R_d$? Equivalently, the conjecture asserts the following implication for every nonzero $z\\in R_d$.\n\n$$\nI_n(z)=I_n(p^k)\\ \\Longrightarrow\\ |z|=|p^k|\n$$",
+      "title": "Defant’s Conjecture 4.1 on powerful solitude of rational prime powers"
+    },
+    "zh": {
+      "contribution": "Lean 目标用整基表示九个二次整数环，以半开扇形为每个相伴类选取一个约数代表元，再定义归一化的约数和。该目标量化所有正整数 k 与 n，并比较同一环中每个非零元素。",
+      "credit": "Colin Defant 在 2015 年 6 月 17 日公开的 arXiv:1506.05416v1 第 4 节第 23 页提出猜想 4.1。TrureTuring 的固定声明 DefantC41Settlement.result 在根数为 −11 的环中以有理素数 3 和 n = 2 否证该命题。",
+      "motivation": "Defant 将丰度指数推广到九个具有唯一分解性质的虚二次整数环。定理 2.2(e) 讨论环中素元的幂。猜想 4.1 讨论所有正的有理素数幂，也包括分裂成两个不相伴共轭素元的情形。推论 3.2 给出 n 为奇数且 k 为偶数或等于 1 的情形。",
+      "statement": "对每个 $d\\in K$、每个正的有理素数 $p$ 以及所有正整数 $k,n$，$p^k$ 在 $R_d$ 中是否都是 $n$-幂孤立的？等价地，该猜想断言每个非零 $z\\in R_d$ 都满足下列蕴含关系。\n\n$$\nI_n(z)=I_n(p^k)\\ \\Longrightarrow\\ |z|=|p^k|\n$$",
+      "title": "Defant 关于有理素数幂的幂孤立性猜想 4.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162645-ADA6-defant-2014-powerful-solitude-conjecture-4-1",
+  "review_scope": {
+    "boundary_cases": "The radicand test retains all nine entries. The positive real ray is included in each sector, and the upper bounding ray is excluded. The zero comparison and zero exponents are excluded. The first power and exponent n = 1 are included, as are units and elements of equal modulus among the comparisons.",
+    "correspondence": {
+      "conclusion": "The source solitude assertion means that a comparison element with the same index has the same absolute value. Lean expresses this by denying the conjunction of equal indices and unequal absolute values for each nonzero comparison element.",
+      "correspondence": "Under the integral-basis embedding, the Mathlib quadratic norm equals the product with the conjugate, and the coordinate inequalities select the exact half-open argument sectors. The finitely supported divisor sum and subsequent normalization agree with the two source definitions.",
+      "definitions": "Use the quadratic integral bases in §1 (pp. 2–3) and the norm and modulus of §1 (p. 3). Use the half-open associate sectors in §2 (p. 4), Definition 2.1 and Remark 2.1 for the divisor sum (p. 5), and Definition 2.2 for the index, friendship and solitude (p. 7).",
+      "hypotheses": "The radicand ranges over K, p is a prime in the positive integers, k and n are positive, and the comparison element is any nonzero element of the same quadratic integer ring. The target carries these conditions by Finset membership, Nat.Prime, two positivity premises and Nonzero.",
+      "reviewer": "site-review-lEXMFiGK13yEmwHBeFf1mOFjvT6T7xSysTyPLBW_0kk",
+      "scope": "The target is the positive assertion of the numbered Conjecture 4.1. The following question about products of powers of a ring prime and its conjugate, and the three preceding questions about examples, classification and the exponents of solitude, have their own source coordinates.",
+      "source_statement": "Colin Defant, arXiv:1506.05416v1, §4, Conjecture 4.1 on printed and PDF p. 23, asks whether for d in K and positive integer prime p and positive k, the element p to the kth power is n-powerfully solitary in the quadratic integer ring for every positive integer n."
+    },
+    "dependencies": "The target uses Mathlib QuadraticAlgebra and its norm, Real.sqrt, finitely supported sums, and Nat.Prime. The source correspondence uses the integral bases and units in §1 and the index definitions in §2. The fixed TrureTuring module supplies the separate disproof.",
+    "domains": "For each d in the explicit nine-element set K, R d represents the full integer ring over the displayed integral basis. The hypotheses quantify over positive rational primes and positive natural exponents, with comparisons in the nonzero subtype of this same ring.",
+    "nonvacuity": "There are admissible inputs, for example d = −11, p = 3, k = 1, n = 2 and the comparison element 1. The prime-power cast is nonzero. Each sum includes the unit representative 1, and a nonzero comparison element has strictly positive absolute value.",
+    "preparer": "site-publication-ffda1243aa31d3d00e6183cd6533352185092c03",
+    "reviewer": "site-review-lEXMFiGK13yEmwHBeFf1mOFjvT6T7xSysTyPLBW_0kk",
+    "source_sha256": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a",
+    "target_digest": "697b8361e582d66c42024f082b1ffe244b6b466f873de0bb4277d2289fd61108"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Defant"
+    ],
+    "locator": "§4, Conjecture 4.1, p. 23 of arXiv v1 (PDF page 23).",
+    "path": "README.md",
+    "prior_credit": "Colin Defant poses Conjecture 4.1 in arXiv:1506.05416v1. TrureTuring’s fixed Lean declaration DefantC41Settlement.result refutes the full conjecture, using d = −11, p = 3, k = 1 and n = 2.",
+    "revision": "ffda1243aa31d3d00e6183cd6533352185092c03",
+    "sha256": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a"
+  },
+  "source_digest": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a",
+  "sources": {
+    "README.md": {
+      "sha256": "d0bb0431af41d49698ea0ab8851d204c1353bf7395b10780cc83bf6c8326fe6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.QuadraticAlgebra.Basic\nimport Mathlib.Algebra.BigOperators.Finprod\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Data.Nat.Prime.Basic\n\n/-!\nDefinitions adapted from TrureTuring's DefantC41Settlement.lean at\n0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\n-/\n\n/-- The nine radicands in Defant's introduction. -/\ndef DefantPowerfulSolitude.K : Finset ℤ := {-163, -67, -43, -19, -11, -7, -3, -2, -1}\n\n/-- In the basis with generator ω, the two parameters encode ω² = a + bω. -/\nabbrev DefantPowerfulSolitude.R (d : ℤ) :=\n  QuadraticAlgebra ℤ (if d % 4 = 1 then (d - 1) / 4 else d) (if d % 4 = 1 then 1 else 0)\n\nabbrev DefantPowerfulSolitude.Nonzero (d : ℤ) :=\n  {z : DefantPowerfulSolitude.R d // z ≠ 0}\n\nnoncomputable def DefantPowerfulSolitude.absoluteValue {d : ℤ}\n    (z : DefantPowerfulSolitude.R d) : ℝ :=\n  Real.sqrt ((QuadraticAlgebra.norm z : ℤ) : ℝ)\n\n/-- The paper's half-open sectors in the integral basis. -/\ndef DefantPowerfulSolitude.A (d : ℤ) : Set (DefantPowerfulSolitude.R d) :=\n  {z | if d = -1 ∨ d = -3 then 0 < z.re ∧ 0 ≤ z.im\n       else 0 < z.im ∨ (z.im = 0 ∧ 0 < z.re)}\n\n/-- Defant, Definition 2.1. Only the divisors in the chosen sector contribute. -/\nnoncomputable def DefantPowerfulSolitude.delta {d : ℤ} (n : ℤ)\n    (z : DefantPowerfulSolitude.Nonzero d) : ℝ := by\n  classical\n  exact ∑ᶠ x : DefantPowerfulSolitude.R d,\n    if x ∣ z.val ∧ x ∈ DefantPowerfulSolitude.A d then\n      DefantPowerfulSolitude.absoluteValue x ^ n\n    else 0\n\n/-- Defant, Definition 2.2. -/\nnoncomputable def DefantPowerfulSolitude.I {d : ℤ} (n : ℕ)\n    (z : DefantPowerfulSolitude.Nonzero d) : ℝ :=\n  DefantPowerfulSolitude.delta (n : ℤ) z / DefantPowerfulSolitude.absoluteValue z.val ^ n\n\ndef DefantPowerfulSolitude.PowerfullyFriendly {d : ℤ} (n : ℕ)\n    (z w : DefantPowerfulSolitude.Nonzero d) : Prop :=\n  DefantPowerfulSolitude.I n z = DefantPowerfulSolitude.I n w ∧\n    DefantPowerfulSolitude.absoluteValue z.val ≠ DefantPowerfulSolitude.absoluteValue w.val\n\ndef DefantPowerfulSolitude.primePower (d : ℤ) (p k : ℕ) (hp : p.Prime) :\n    DefantPowerfulSolitude.Nonzero d :=\n  ⟨((p ^ k : ℕ) : DefantPowerfulSolitude.R d), by\n    intro h\n    have hcoord := congrArg QuadraticAlgebra.re h\n    rw [QuadraticAlgebra.re_natCast, QuadraticAlgebra.re_zero] at hcoord\n    exact (pow_ne_zero k hp.ne_zero) (Int.natCast_eq_zero.mp hcoord)⟩\n\n/-- Defant, Conjecture 4.1, arXiv:1506.05416v1, p. 23. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℤ), d ∈ DefantPowerfulSolitude.K →\n    ∀ (p : ℕ) (hp : p.Prime) (k : ℕ), 0 < k →\n      ∀ (n : ℕ), 0 < n →\n        ∀ (z : DefantPowerfulSolitude.Nonzero d),\n          ¬ DefantPowerfulSolitude.PowerfullyFriendly n\n            (DefantPowerfulSolitude.primePower d p k hp) z\n",
+    "state": "preparing",
+    "target_digest": "697b8361e582d66c42024f082b1ffe244b6b466f873de0bb4277d2289fd61108"
+  },
+  "target_id": "proposition"
+}
